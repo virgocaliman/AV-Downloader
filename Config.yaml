@@ -1,0 +1,55 @@
+
+# ============================
+# Combiner Configuration File
+# ============================
+
+# Directory where the raw data is stored
+data_dir: "./Data"
+
+# Output formats to generate
+# Options: csv, json, parquet, duckdb, sqlite
+output_formats:
+  - parquet
+  - duckdb
+  - csv
+
+# Whether to validate incoming data files
+validation:
+  enabled: true
+  require_schema: true
+  drop_invalid_rows: true
+
+# Expected schema for OHLCV data
+schema:
+  timestamp: datetime
+  open: float
+  high: float
+  low: float
+  close: float
+  volume: int
+
+# Whether to preserve metadata about the combine operation
+metadata:
+  enabled: true
+
+# Logging configuration
+logging:
+  level: "INFO"       # Options: DEBUG, INFO, WARNING, ERROR
+  to_file: false      # If true, writes logs to combiner.log
+
+# Ticker selection
+# "all" = process every subdirectory in data_dir
+# Or specify a list: ["AAPL", "SPY"]
+tickers: "all"
+
+# Export settings
+export:
+  # If true, save combined files inside each ticker directory
+  save_in_ticker_dir: true
+
+  # If false, save all outputs to a central directory
+  output_dir: "./Combined"
+
+# Progress bar settings
+progress:
+  enabled: true
